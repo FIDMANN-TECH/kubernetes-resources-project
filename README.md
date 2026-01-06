@@ -37,6 +37,73 @@ kubernetes-resources-project/
 └── README.md
 ```
 
+## 🐳 Local Docker Image Validation (Pre-Kubernetes)
+
+Before deploying the application to Kubernetes, the custom NGINX image was built and validated locally using Docker.
+This ensures the container image functions correctly before orchestration, following DevOps best practices.
+
+### 1️⃣ Build the Custom Docker Image
+docker build -t fdtech-nginx:1.0 .
+
+
+This command builds a lightweight NGINX image containing a custom index.html landing page.
+
+
+Successful Docker build output
+
+Image tag fdtech-nginx:1.0
+
+### 2️⃣ Run the Docker Container Locally
+docker run -d -p 8081:80 fdtech-nginx:1.0
+
+
+The container is run locally by mapping:
+
+Container port: 80
+
+Host port: 8081
+
+This avoids port conflicts and demonstrates understanding of Docker port binding.
+
+Running container
+
+Active port mapping
+
+### 3️⃣ Verify Application in Browser (Localhost)
+
+The application was accessed via a web browser using:
+
+http://localhost:8081
+
+
+The page confirms:
+
+Custom HTML content
+
+Application purpose
+
+Clear identification as a Kubernetes demo app
+
+
+#### What this proves:
+
+The image works independently of Kubernetes
+
+The application is production-ready before deployment
+
+Clean separation between image validation and orchestration
+
+## 🔁 Transition from Docker to Kubernetes
+
+After validating the container image locally, the application was deployed into a Kubernetes cluster using:
+
+#### Kubernetes Deployment
+
+#### NodePort Service
+
+#### ConfigMap-based content injection
+
+This mirrors real-world CI/CD workflows where images are tested before cluster rollout.
 ---
  ## 🚀 Step-by-Step Implementation
 ### 1️⃣ Start Minikube Cluster
@@ -126,6 +193,8 @@ Port and NodePort mapping
 TCP protocol usage
 
 Pod endpoints backing the Service
+
+
 
 ## 🔧 Declarative Configuration (YAML)
 Declarative manifests are used to manage infrastructure as code, which is the preferred production approach.
@@ -231,14 +300,15 @@ The structure, implementation, and documentation align with production-oriented 
 ![service-resource-description](./img/10_service_resource_description.png)
 ![nginx-deployment-yaml](./img/11_nginx_deployment_yaml.png)
 ![nginx-service-yaml](./img/12_nginx_service_yaml.png)
-![yaml-apply-success](./img/13_yaml_apply_success.png)
-![dockerfile](./img/14_dockerfile.png)
-![custom-index-html](./img/15_custom_index_html.png)
-![docker-image-build](./img/16_docker_image_build.png)
-![docker-container-running](./img/17_docker_container_running.png)
-![custom-image-deployed](./img/18_custom_image_deployed.png)
-![service-tcp-confirmation](./img/19_service_tcp_confirmation.png)
-![browser-access-nodeport](./img/20_browser_access_nodeport.png)
-![configmap-created](./img/21_configmap_created.png)
-![deployment-volume-mount](./img/22_deployment_volume_mount.png)
-![custom-app-nodeport-browser](./img/23_custom_app_nodeport_browser.png)
+![dockerfile](./img/13_dockerfile.png)
+![custom-index-html](./img/14_custom_index_html.png)
+![docker-image-build](./img/15_docker_image_build.png)
+![docker-container-running](./img/16_docker_container_running.png)
+![local-docker-app-browser](./img/17_local_docker_app_browser.png)
+![yaml-appy-success](./img/18_yaml_apply_success.png)
+![custom-image-deployed](./img/19_custom_image_deployed.png)
+![service-tcp-confirmation](./img/20_service_tcp_confirmation.png)
+![browser-access-nodeport](./img/21_browser_access_nodeport.png)
+![configmap-created](./img/22_configmap_created.png)
+![deployment-volume-mount](./img/23_deployment_volume_mount.png)
+![custom-app-nodeport-browser](./img/24_custom_app_nodeport_browser.png)
